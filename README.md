@@ -79,8 +79,9 @@ cluster (3 nodes: 1 primary, 2 replica) on `fedora 37`:
 
 ## Fact gathering (performance)
 
-Fact gathering is only needed if you want to use the MariaDB official repository
-(<https://mariadb.org/download/?t=repo-config>)
+The role needs the distribution, distribution release and OS family to select
+its variables. If any of these facts are missing, the role gathers the
+distribution subset even when the play sets `gather_facts: false`.
 
 ## Role variables
 

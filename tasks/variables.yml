@@ -1,5 +1,16 @@
 ---
 # Variable configuration.
+- name: Gather missing distribution facts
+  ansible.builtin.setup:
+    gather_subset:
+      - "!all"
+      - "!min"
+      - distribution
+  when: >-
+    ansible_facts.distribution is not defined or
+    ansible_facts.distribution_release is not defined or
+    ansible_facts.os_family is not defined
+
 - name: Load OS-specific vars
   ansible.builtin.include_vars: "{{ lookup('first_found', params) }}"
   vars:
